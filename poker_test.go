@@ -53,7 +53,7 @@ func TestRoyalFlush(t *testing.T) {
 	cards := []Card{
 		{Spades, 14}, {Spades, 13}, {Spades, 12}, {Spades, 11}, {Spades, 10},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != RoyalFlush {
 		t.Errorf("expected Royal Flush, got %s", handName[hand.HandType])
 	}
@@ -64,7 +64,7 @@ func TestStraightFlush(t *testing.T) {
 	cards := []Card{
 		{Hearts, 9}, {Hearts, 8}, {Hearts, 7}, {Hearts, 6}, {Hearts, 5},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != StraightFlush {
 		t.Errorf("expected Straight Flush, got %s", handName[hand.HandType])
 	}
@@ -75,7 +75,7 @@ func TestFourOfAKind(t *testing.T) {
 	cards := []Card{
 		{Spades, 13}, {Hearts, 13}, {Diamonds, 13}, {Clubs, 13}, {Spades, 2},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != FourOfAKind {
 		t.Errorf("expected Four of a Kind, got %s", handName[hand.HandType])
 	}
@@ -86,7 +86,7 @@ func TestFullHouse(t *testing.T) {
 	cards := []Card{
 		{Spades, 13}, {Hearts, 13}, {Diamonds, 13}, {Clubs, 10}, {Spades, 10},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != FullHouse {
 		t.Errorf("expected Full House, got %s", handName[hand.HandType])
 	}
@@ -97,7 +97,7 @@ func TestFlush(t *testing.T) {
 	cards := []Card{
 		{Spades, 14}, {Spades, 10}, {Spades, 7}, {Spades, 4}, {Spades, 2},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != Flush {
 		t.Errorf("expected Flush, got %s", handName[hand.HandType])
 	}
@@ -108,7 +108,7 @@ func TestStraight(t *testing.T) {
 	cards := []Card{
 		{Spades, 9}, {Hearts, 8}, {Diamonds, 7}, {Clubs, 6}, {Spades, 5},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != Straight {
 		t.Errorf("expected Straight, got %s", handName[hand.HandType])
 	}
@@ -119,7 +119,7 @@ func TestWheelStraight(t *testing.T) {
 	cards := []Card{
 		{Spades, 14}, {Hearts, 2}, {Diamonds, 3}, {Clubs, 4}, {Spades, 5},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != Straight {
 		t.Errorf("expected Straight (wheel), got %s", handName[hand.HandType])
 	}
@@ -133,7 +133,7 @@ func TestThreeOfAKind(t *testing.T) {
 	cards := []Card{
 		{Spades, 12}, {Hearts, 12}, {Diamonds, 12}, {Clubs, 5}, {Spades, 3},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != ThreeOfAKind {
 		t.Errorf("expected Three of a Kind, got %s", handName[hand.HandType])
 	}
@@ -144,7 +144,7 @@ func TestTwoPair(t *testing.T) {
 	cards := []Card{
 		{Spades, 13}, {Hearts, 13}, {Diamonds, 5}, {Clubs, 5}, {Spades, 14},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != TwoPair {
 		t.Errorf("expected Two Pair, got %s", handName[hand.HandType])
 	}
@@ -155,7 +155,7 @@ func TestOnePair(t *testing.T) {
 	cards := []Card{
 		{Spades, 14}, {Hearts, 14}, {Diamonds, 9}, {Clubs, 5}, {Spades, 2},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != OnePair {
 		t.Errorf("expected One Pair, got %s", handName[hand.HandType])
 	}
@@ -166,7 +166,7 @@ func TestHighCard(t *testing.T) {
 	cards := []Card{
 		{Spades, 14}, {Hearts, 10}, {Diamonds, 7}, {Clubs, 4}, {Spades, 2},
 	}
-	hand := EvaluateHand(cards)
+	hand := HandValue(cards)
 	if hand.HandType != HighCard {
 		t.Errorf("expected High Card, got %s", handName[hand.HandType])
 	}
@@ -180,11 +180,11 @@ func TestHighCard(t *testing.T) {
 // Player 1 has a King kicker, Player 2 has a Queen kicker — Player 1 should win.
 func TestTiebreakerOnePair(t *testing.T) {
 	// Player 1: pair of A, kickers K Q J
-	player1 := EvaluateHand([]Card{
+	player1 := HandValue([]Card{
 		{Spades, 14}, {Hearts, 14}, {Diamonds, 13}, {Clubs, 12}, {Spades, 11},
 	})
 	// Player 2: pair of A, kickers Q J 10 (weaker kicker)
-	player2 := EvaluateHand([]Card{
+	player2 := HandValue([]Card{
 		{Diamonds, 14}, {Clubs, 14}, {Spades, 12}, {Hearts, 11}, {Diamonds, 10},
 	})
 
@@ -199,19 +199,19 @@ func TestTiebreakerOnePair(t *testing.T) {
 func TestPerfectTie(t *testing.T) {
 	hands := []Hand{
 		// Player 1: pair of A, kickers K Q J
-		EvaluateHand([]Card{
+		HandValue([]Card{
 			{Spades, 14}, {Hearts, 14}, {Diamonds, 13}, {Clubs, 12}, {Spades, 11},
 		}),
 		// Player 2: weaker hand
-		EvaluateHand([]Card{
+		HandValue([]Card{
 			{Spades, 2}, {Hearts, 3}, {Diamonds, 4}, {Clubs, 6}, {Spades, 8},
 		}),
 		// Player 3: same hand as Player 1 (different suits, same ranks)
-		EvaluateHand([]Card{
+		HandValue([]Card{
 			{Diamonds, 14}, {Clubs, 14}, {Spades, 13}, {Hearts, 12}, {Diamonds, 11},
 		}),
 		// Player 4: weaker hand
-		EvaluateHand([]Card{
+		HandValue([]Card{
 			{Spades, 5}, {Hearts, 7}, {Diamonds, 9}, {Clubs, 10}, {Spades, 3},
 		}),
 	}

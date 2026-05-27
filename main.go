@@ -14,7 +14,7 @@ func main() {
 	// Step 3: Check result each player's hand and print the result
 	allPlayerResults := make([]Hand, len(hands))
 	for i, cards := range hands {
-		allPlayerResults[i] = EvaluateHand(cards)
+		allPlayerResults[i] = HandValue(cards)
 		fmt.Printf("Player %d: %s -> %s\n",
 			i+1,
 			FormatCards(cards),
@@ -27,11 +27,10 @@ func main() {
 	fmt.Println()
 
 	if len(winnerIndexes) == 1 {
-		winner := winnerIndexes[0]
-		fmt.Printf("*** Winner is Player %d with %s! ***\n",
-			winner+1,
-			handName[allPlayerResults[winner].HandType],
-		)
+		winnerIndex := winnerIndexes[0]
+		winnerHand := allPlayerResults[winnerIndex]
+		winnerHandName := handName[winnerHand.HandType]
+		fmt.Printf("*** Winner is Player %d with %s! ***\n", winnerIndex+1, winnerHandName)
 	} else {
 		fmt.Print("*** It's a tie! Winners: ")
 		for i, w := range winnerIndexes {
